@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>My Teddy 👑</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@300&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+padding:0;
+background:black;
+color:white;
+font-family:'Inter',sans-serif;
+overflow:hidden;
+text-align:center;
+}
+
+/* Star Canvas */
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+/* Login */
+#login{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+}
+
+/* Glass Card */
+#main{
+display:none;
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:90%;
+max-width:500px;
+padding:30px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(20px);
+border-radius:25px;
+box-shadow:0 0 40px rgba(255,105,180,0.3);
+animation:fadeIn 1.5s ease-in-out;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translate(-50%,-40%);}
+to{opacity:1; transform:translate(-50%,-50%);}
+}
+
+/* Heading */
+h1{
+font-family:'Cinzel',serif;
+font-size:42px;
+background:linear-gradient(45deg,#ff99cc,#ff3366);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px #ff3399;}
+to{text-shadow:0 0 25px #ff99cc;}
+}
+
+/* Typing Text */
+#typing{
+margin-top:20px;
+font-size:18px;
+line-height:1.6;
+color:#ffe6f2;
+white-space:pre-line;
+min-height:120px;
+}
+
+/* Image Style */
+#slideshow img{
+width:240px;
+height:240px;
+border-radius:20px;
+margin-top:25px;
+box-shadow:0 20px 40px rgba(255,0,100,0.5);
+transition:0.6s ease;
+}
+
+#slideshow img:hover{
+transform:scale(1.08) rotate(2deg);
+box-shadow:0 30px 60px rgba(255,0,100,0.8);
+}
+
+/* Countdown */
+.countdown{
+margin-top:20px;
+font-size:16px;
+color:#ffb3d9;
+letter-spacing:1px;
+}
+
+/* Buttons */
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:linear-gradient(45deg,#ff0055,#ff6600);
+color:white;
+cursor:pointer;
+font-size:15px;
+transition:0.4s;
+}
+
+button:hover{
+transform:scale(1.1);
+box-shadow:0 0 20px #ff3366;
+}
+
+input{
+padding:12px;
+border-radius:30px;
+border:none;
+width:220px;
+text-align:center;
+outline:none;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<div id="login">
+<h2>Enter The Name That Owns My Heart ❤️</h2>
+<input type="password" id="pass"><br><br>
+<button onclick="unlock()">Unlock</button>
+</div>
+
+<div id="main">
+<h1>My Teddy 👑</h1>
+
+<div id="typing"></div>
+
+<div id="slideshow">
+<img id="slide" src="photo1.jpg">
+</div>
+
+<div class="countdown" id="countdown"></div>
+
+<br>
+<button onclick="proposal()">Will You Be My Forever? 💍</button>
+</div>
+
+<audio id="music" loop>
+<source src="Raabta Agent Vinod 320 Kbps.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* STAR GALAXY */
+var canvas=document.getElementById("stars");
+var ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+var stars=[];
+for(let i=0;i<300;i++){
+stars.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2
+});
+}
+
+function drawStars(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="white";
+stars.forEach(s=>{
+ctx.beginPath();
+ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+ctx.fill();
+s.y+=0.4;
+if(s.y>canvas.height) s.y=0;
+});
+requestAnimationFrame(drawStars);
+}
+drawStars();
+
+/* Unlock */
+function unlock(){
+var p=document.getElementById("pass").value;
+if(p.toLowerCase()==="my teddy"){
+document.getElementById("login").style.display="none";
+document.getElementById("main").style.display="block";
+document.getElementById("music").play();
+typeWriter();
+fireworks();
+}else{
+alert("Wrong Password ❤️");
+}
+}
+
+/* Typing */
+var text="23 April 2024...\nThe Day My Forever Began ✨\n\nYou are my peace.\nYou are my strength.\nYou are my home.\n\nहर जन्म में बस तुम ही चाहिए ❤️\n\nMy Teddy... You Are My Queen 👑";
+var i=0;
+function typeWriter(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typeWriter,40);
+}
+}
+
+/* Slideshow */
+var images=["photo1.jpg","photo2.jpg","photo3.jpg"];
+var j=0;
+setInterval(function(){
+j=(j+1)%images.length;
+document.getElementById("slide").src=images[j];
+},3000);
+
+/* Countdown */
+var countDownDate=new Date("April 23, 2026 00:00:00").getTime();
+setInterval(function(){
+var now=new Date().getTime();
+var distance=countDownDate-now;
+var days=Math.floor(distance/(1000*60*60*24));
+document.getElementById("countdown").innerHTML=
+"Next Anniversary in: "+days+" Days ❤️";
+},1000);
+
+/* Fireworks */
+function fireworks(){
+for(let k=0;k<150;k++){
+let spark=document.createElement("div");
+spark.style.position="absolute";
+spark.style.width="6px";
+spark.style.height="6px";
+spark.style.borderRadius="50%";
+spark.style.background="pink";
+spark.style.top=Math.random()*100+"%";
+spark.style.left=Math.random()*100+"%";
+document.body.appendChild(spark);
+setTimeout(()=>{spark.remove();},2000);
+}
+}
+
+/* Proposal */
+function proposal(){
+document.body.innerHTML=
+"<div style='display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;background:black;color:white;font-family:Cinzel;text-align:center;'>"+
+"<h1 style='font-size:60px;color:pink;'>My Teddy 👑</h1>"+
+"<p style='font-size:24px;margin-top:20px;'>"+
+"I choose you today.<br>"+
+"I choose you tomorrow.<br>"+
+"I choose you in every lifetime. ♾️<br><br>"+
+"Will you walk with me forever? 💍"+
+"</p>"+
+"</div>";
+}
+
+</script>
+
+</body>
+</html>
